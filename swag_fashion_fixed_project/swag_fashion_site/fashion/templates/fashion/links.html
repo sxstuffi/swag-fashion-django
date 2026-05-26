@@ -1,0 +1,33 @@
+{% extends 'fashion/layout.html' %}
+{% load static %}
+
+{% block title %}
+    Полезные ресурсы — SWAG Fashion
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="page-hero compact">
+        <p class="mini-title">resources</p>
+        <h1>Полезные ресурсы</h1>
+        <p>Подборка сайтов по тематике streetwear, моды и актуальных трендов.</p>
+    </section>
+
+    <div class="resources-grid">
+        {% for resource in resources %}
+            <article class="resource-card">
+                <div class="resource-logo">
+                    {{ resource.title|slice:":1" }}
+                </div>
+
+                <h2>{{ resource.title }}</h2>
+                <p>{{ resource.description }}</p>
+
+                <a href="{{ resource.url }}" target="_blank">
+                    Перейти на сайт →
+                </a>
+            </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

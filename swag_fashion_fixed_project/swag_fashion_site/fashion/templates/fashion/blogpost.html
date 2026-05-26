@@ -1,0 +1,25 @@
+{% extends 'fashion/layout.html' %}
+
+{% block title %}
+    {{ post.title }} — SWAG Fashion
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="article-page">
+        <a href="/blog/" class="back-link">← Назад к блогу</a>
+
+        <h1>{{ post.title }}</h1>
+
+        <p class="post-meta">
+            {{ post.pub_date|date:"d.m.Y H:i" }} | автор: {{ post.author.username }}
+        </p>
+
+        <p class="lead-text">{{ post.short_content }}</p>
+
+        <div class="article-text">
+            {{ post.full_content|linebreaks }}
+        </div>
+    </article>
+</div>
+{% endblock %}

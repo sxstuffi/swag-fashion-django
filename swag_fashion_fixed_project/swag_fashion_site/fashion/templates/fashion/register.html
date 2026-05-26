@@ -1,0 +1,21 @@
+{% extends 'fashion/layout.html' %}
+
+{% block title %}
+    Регистрация — SWAG Fashion
+{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <form method="post" class="styled-form auth-form">
+        {% csrf_token %}
+
+        <h1>Регистрация</h1>
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-main">
+            Зарегистрироваться
+        </button>
+    </form>
+</div>
+{% endblock %}

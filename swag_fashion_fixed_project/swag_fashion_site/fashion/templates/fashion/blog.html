@@ -1,0 +1,37 @@
+{% extends 'fashion/layout.html' %}
+
+{% block title %}
+    Блог — SWAG Fashion
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="page-hero compact">
+        <p class="mini-title">articles</p>
+        <h1>Блог о моде</h1>
+        <p>Статьи о streetwear, аксессуарах, образах и современной моде.</p>
+    </section>
+
+    <div class="blog-list">
+        {% for post in posts %}
+            <article class="blog-card">
+                <div class="blog-card-content">
+                    <h2>{{ post.title }}</h2>
+
+                    <p class="post-meta">
+                        {{ post.pub_date|date:"d.m.Y H:i" }} | автор: {{ post.author.username }}
+                    </p>
+
+                    <p>{{ post.short_content }}</p>
+
+                    <a class="btn-main small" href="{{ post.get_absolute_url }}">
+                        Читать далее
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <p>Статей пока нет. Запустите команду: py seed_data.py</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

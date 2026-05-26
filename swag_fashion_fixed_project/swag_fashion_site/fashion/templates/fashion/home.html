@@ -1,0 +1,142 @@
+{% extends 'fashion/layout.html' %}
+{% load static %}
+
+{% block title %}
+    Главная — SWAG Fashion
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero-section">
+        <div class="hero-text">
+
+            <h1>
+                Современная мода<br>
+               
+            </h1>
+
+            <p class="hero-description">
+                Сайт о streetwear, ярких образах, аксессуарах,
+                и уверенной подаче.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn-main" href="/blog/">Читать блог</a>
+           
+            </div>
+        </div>
+
+       
+    </section>
+
+    <section class="slider-section">
+        <div
+            id="carouselFashion"
+            class="carousel slide fashion-slider"
+            data-bs-ride="carousel"
+        >
+            <div class="carousel-indicators">
+                <button
+                    type="button"
+                    data-bs-target="#carouselFashion"
+                    data-bs-slide-to="0"
+                    class="active"
+                ></button>
+
+                <button
+                    type="button"
+                    data-bs-target="#carouselFashion"
+                    data-bs-slide-to="1"
+                ></button>
+
+                <button
+                    type="button"
+                    data-bs-target="#carouselFashion"
+                    data-bs-slide-to="2"
+                ></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img
+                        src="{% static 'fashion/content/slide1.png' %}"
+                        class="d-block w-100"
+                        alt="SWAG STYLE"
+                    >
+
+                    <div class="carousel-caption">
+                        <h2>SWAG STYLE</h2>
+                        <p>Образ, который говорит за тебя.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img
+                        src="{% static 'fashion/content/slide2.png' %}"
+                        class="d-block w-100"
+                        alt="URBAN MOOD"
+                    >
+
+                    <div class="carousel-caption">
+                        <h2>URBAN MOOD</h2>
+                        <p>Городская эстетика и свобода.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img
+                        src="{% static 'fashion/content/slide3.png' %}"
+                        class="d-block w-100"
+                        alt="DARK AESTHETIC"
+                    >
+
+                    <div class="carousel-caption">
+                        <h2>DARK AESTHETIC</h2>
+                        <p>Минимализм, контраст и уверенность.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselFashion"
+                data-bs-slide="prev"
+            >
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselFashion"
+                data-bs-slide="next"
+            >
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+
+    <section class="blog-strip">
+        <div class="section-heading">
+            <h2>Свежие статьи</h2>
+            <a href="/blog/">Все статьи →</a>
+        </div>
+
+        <div class="row g-4">
+            {% for post in posts %}
+                <div class="col-md-4">
+                    <article class="post-card-mini">
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.short_content }}</p>
+                        <a href="{{ post.get_absolute_url }}">Читать далее →</a>
+                    </article>
+                </div>
+            {% empty %}
+                <p>Пока нет статей. Запустите команду: py seed_data.py</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
